@@ -1,1 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Guia Visual de Redes para Automação</title>
+  <!-- Tailwind via CDN + um toque de customização -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Transições suaves e ajustes de foco */
+    * { transition: all 0.2s ease; }
+    .tab-btn { transition: all 0.2s ease; }
+    .card-select { 
+      border-color: #f97316 !important; 
+      background-color: #1e293b !important;
+      box-shadow: 0 0 0 2px #f97316, 0 10px 15px -3px rgba(0,0,0,0.5);
+      transform: scale(1.02);
+    }
+    .card-select .card-title { color: #f97316; }
+    .card-default { 
+      border-color: #334155; 
+      background-color: #1e293b;
+    }
+    .card-default:hover {
+      border-color: #475569;
+      background-color: #2d3a4f;
+      cursor: pointer;
+    }
+    .fade-content {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .tab-panel.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .topo-btn {
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+    }
+    .topo-btn.active-topo {
+      border-color: #f97316;
+      background-color: #1e293b;
+      color: #f97316;
+      box-shadow: 0 0 0 2px #f97316;
+    }
+    .topo-btn:hover {
+      border-color: #f97316;
+    }
+    .vantagem { color: #4ade80; }
+    .desvantagem { color: #f87171; }
+    /* Mobile-first ajustes */
+    @media (max-width: 640px) {
+      .card-grid { gap: 1rem; }
+    }
+    body {
+      background: #0b1120;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-6 bg-[#0b1120] text-gray-200">
 
+  <main class="max-w-6xl w-full bg-[#0f172a] rounded-3xl shadow-2xl border border-[#1e293b] p-5 md:p-8 transition-all">
+    
+    <!-- Cabeçalho -->
+    <header class="border-b border-[#1e293b] pb-4 mb-6 flex flex-col md:flex-row md:items-center md:justify-between">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="text-orange-400">⚙️</span> Guia Visual de Redes para Automação
+        </h1>
+        <p class="text-sm text-gray-400 mt-0.5">Industrial · SCADA · Indústria 4.0</p>
+      </div>
+      <div class="flex gap-2 mt-3 md:mt-0">
+        <span class="inline-flex items-center gap-1 bg-[#1e293b] px-3 py-1 rounded-full text-xs text-gray-300 border border-[#334155]">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> Online
+        </span>
+      </div>
+    </header>
+
+    <!-- Navegação por Abas (Tabs) -->
+    <nav class="flex gap-1 bg-[#1a2332] p-1 rounded-xl mb-6 border border-[#2a3a4f]">
+      <button id="tab-cabos" class="tab-btn flex-1 py-2.5 rounded-lg font-medium text-sm bg-[#f97316] text-white shadow-md transition-all">📁 Cabos Industriais</button>
+      <button id="tab-topologias" class="tab-btn flex-1 py-2.5 rounded-lg font-medium text-sm text-gray-300 hover:bg-[#2a3a4f] transition-all">🌐 Topologias de Rede</button>
+    </nav>
+
+    <!-- ========== ABA 1: CABOS INDUSTRIAIS ========== -->
+    <section id="painel-cabos" class="tab-panel active">
+      <h2 class="text-xl font-semibold text-gray-200 mb-3 flex items-center gap-2"><span class="text-orange-400">🔌</span> Meios de transmissão</h2>
+      
+      <!-- Cards lado a lado (responsivo) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 card-grid">
+        <!-- Card 1: Par Trançado -->
+        <div id="card-par" class="card-default border-2 rounded-2xl p-5 flex flex-col items-start transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-[#2a3a4f] flex items-center justify-center text-2xl mb-3">🔀</div>
+          <h3 class="card-title text-lg font-semibold text-gray-200">Par Trançado</h3>
+          <p class="text-sm text-gray-400 mt-1">Cobre · até 100m</p>
+        </div>
+        <!-- Card 2: Fibra Óptica -->
+        <div id="card-fibra" class="card-default border-2 rounded-2xl p-5 flex flex-col items-start transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-[#2a3a4f] flex items-center justify-center text-2xl mb-3">💡</div>
+          <h3 class="card-title text-lg font-semibold text-gray-200">Fibra Óptica</h3>
+          <p class="text-sm text-gray-400 mt-1">Luz · longas distâncias</p>
+        </div>
+        <!-- Card 3: Redes Wireless -->
+        <div id="card-wireless" class="card-default border-2 rounded-2xl p-5 flex flex-col items-start transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-[#2a3a4f] flex items-center justify-center text-2xl mb-3">📡</div>
+          <h3 class="card-title text-lg font-semibold text-gray-200">Redes Wireless</h3>
+          <p class="text-sm text-gray-400 mt-1">Wi-Fi · mobilidade</p>
+        </div>
+      </div>
+
+      <!-- Área de detalhes (atualizada via JS) -->
+      <div id="detalhe-cabo" class="mt-6 p-5 bg-[#1a2332] rounded-2xl border border-[#2a3a4f] min-h-[90px] flex items-start transition-all">
+        <span class="text-gray-300 text-sm md:text-base">🔍 Selecione um meio de transmissão acima para ver os detalhes.</span>
+      </div>
+    </section>
+
+    <!-- ========== ABA 2: TOPOLOGIAS DE REDE ========== -->
+    <section id="painel-topologias" class="tab-panel">
+      <h2 class="text-xl font-semibold text-gray-200 mb-3 flex items-center gap-2"><span class="text-orange-400">🧩</span> Layouts de rede industrial</h2>
+      
+      <!-- Botões de topologia -->
+      <div class="flex flex-wrap gap-3 mb-5">
+        <button id="btn-estrela" class="topo-btn bg-[#1a2332] px-5 py-2.5 rounded-xl text-sm font-medium text-gray-300 border border-[#334155] hover:border-orange-400 transition-all">⭐ Layout em Estrela</button>
+        <button id="btn-barramento" class="topo-btn bg-[#1a2332] px-5 py-2.5 rounded-xl text-sm font-medium text-gray-300 border border-[#334155] hover:border-orange-400 transition-all">⚡ Layout em Barramento</button>
+      </div>
+
+      <!-- Container para exibir o conteúdo da topologia selecionada -->
+      <div id="topo-detalhe" class="bg-[#1a2332] rounded-2xl border border-[#2a3a4f] p-5 min-h-[200px] transition-all">
+        <p class="text-gray-400 text-sm">👆 Selecione um layout para ver as características.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function() {
+      // ---------- ELEMENTOS ----------
+      const tabCabos = document.getElementById('tab-cabos');
+      const tabTopologias = document.getElementById('tab-topologias');
+      const painelCabos = document.getElementById('painel-cabos');
+      const painelTopologias = document.getElementById('painel-topologias');
+
+      const cardPar = document.getElementById('card-par');
+      const cardFibra = document.getElementById('card-fibra');
+      const cardWireless = document.getElementById('card-wireless');
+      const detalheCabo = document.getElementById('detalhe-cabo');
+
+      const btnEstrela = document.getElementById('btn-estrela');
+      const btnBarramento = document.getElementById('btn-barramento');
+      const topoDetalhe = document.getElementById('topo-detalhe');
+
+      // ---------- CONTROLE DE ABAS ----------
+      function setActiveTab(tabName) {
+        // Remove active de ambos
+        painelCabos.classList.remove('active');
+        painelTopologias.classList.remove('active');
+        tabCabos.classList.remove('bg-[#f97316]', 'text-white');
+        tabCabos.classList.add('text-gray-300', 'hover:bg-[#2a3a4f]');
+        tabTopologias.classList.remove('bg-[#f97316]', 'text-white');
+        tabTopologias.classList.add('text-gray-300', 'hover:bg-[#2a3a4f]');
+
+        if (tabName === 'cabos') {
+          painelCabos.classList.add('active');
+          tabCabos.classList.remove('text-gray-300', 'hover:bg-[#2a3a4f]');
+          tabCabos.classList.add('bg-[#f97316]', 'text-white');
+        } else {
+          painelTopologias.classList.add('active');
+          tabTopologias.classList.remove('text-gray-300', 'hover:bg-[#2a3a4f]');
+          tabTopologias.classList.add('bg-[#f97316]', 'text-white');
+        }
+      }
+
+      tabCabos.addEventListener('click', () => setActiveTab('cabos'));
+      tabTopologias.addEventListener('click', () => setActiveTab('topologias'));
+
+      // ---------- ABA 1: CARDS CABOS ----------
+      // Função para remover seleção de todos os cards
+      function clearCardSelection() {
+        [cardPar, cardFibra, cardWireless].forEach(c => {
+          c.classList.remove('card-select');
+          c.classList.add('card-default');
+        });
+      }
+
+      // Atualiza a área de detalhes com a mensagem
+      function updateCaboDetalhe(texto) {
+        detalheCabo.innerHTML = `<span class="text-gray-200 text-sm md:text-base">🔍 ${texto}</span>`;
+      }
+
+      // Eventos de clique nos cards
+      cardPar.addEventListener('click', function() {
+        clearCardSelection();
+        this.classList.remove('card-default');
+        this.classList.add('card-select');
+        updateCaboDetalhe('Par Trançado: Muito usado para conectar inversores de frequência e CLPs ao switch da máquina. Ótimo custo-benefício para distâncias curtas e médias no painel elétrico.');
+      });
+
+      cardFibra.addEventListener('click', function() {
+        clearCardSelection();
+        this.classList.remove('card-default');
+        this.classList.add('card-select');
+        updateCaboDetalhe('Fibra Óptica: Ideal para interligar a sala de controle (Scada) ao chão de fábrica cruzando longas distâncias. Imune a interferências eletromagnéticas de motores grandes.');
+      });
+
+      cardWireless.addEventListener('click', function() {
+        clearCardSelection();
+        this.classList.remove('card-default');
+        this.classList.add('card-select');
+        updateCaboDetalhe('Redes Wireless: Utilizado para coletar dados de sensores móveis, AGVs (veículos guiados automaticamente) ou pontes rolantes onde cabos físicos quebrariam com o movimento.');
+      });
+
+      // ---------- ABA 2: TOPOLOGIAS ----------
+      // remove active de ambos botões
+      function clearTopoButtons() {
+        btnEstrela.classList.remove('active-topo');
+        btnBarramento.classList.remove('active-topo');
+      }
+
+      // função para renderizar conteúdo da topologia
+      function renderTopologia(tipo) {
+        let html = '';
+        if (tipo === 'estrela') {
+          html = `
+            <div class="fade-content">
+              <p class="text-gray-200 text-sm md:text-base font-medium mb-4">⭐ Todos os dispositivos da máquina (CLPs, IHMs) são conectados individualmente a um switch central.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div class="bg-[#0f172a] p-4 rounded-xl border border-[#2a3a4f]">
+                  <h4 class="text-green-400 font-semibold flex items-center gap-2">✅ Vantagens</h4>
+                  <ul class="list-disc list-inside text-sm text-gray-300 mt-2 space-y-1">
+                    <li>Fácil de diagnosticar falhas</li>
+                    <li>Se um cabo quebrar, apenas aquela máquina para</li>
+                    <li>Fácil expansão</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0f172a] p-4 rounded-xl border border-[#2a3a4f]">
+                  <h4 class="text-red-400 font-semibold flex items-center gap-2">⚠️ Desvantagens</h4>
+                  <ul class="list-disc list-inside text-sm text-gray-300 mt-2 space-y-1">
+                    <li>Gasta muito mais cabo</li>
+                    <li>Se o switch central falhar, toda a rede do setor cai</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (tipo === 'barramento') {
+          html = `
+            <div class="fade-content">
+              <p class="text-gray-200 text-sm md:text-base font-medium mb-4">⚡ Os dispositivos são interligados em fila (série) através de um único cabo principal que passa por toda a linha de produção.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div class="bg-[#0f172a] p-4 rounded-xl border border-[#2a3a4f]">
+                  <h4 class="text-green-400 font-semibold flex items-center gap-2">✅ Vantagens</h4>
+                  <ul class="list-disc list-inside text-sm text-gray-300 mt-2 space-y-1">
+                    <li>Economia extrema de cabos</li>
+                    <li>Instalação inicial muito simples e rápida</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0f172a] p-4 rounded-xl border border-[#2a3a4f]">
+                  <h4 class="text-red-400 font-semibold flex items-center gap-2">⚠️ Desvantagens</h4>
+                  <ul class="list-disc list-inside text-sm text-gray-300 mt-2 space-y-1">
+                    <li>Se o cabo principal romper em qualquer ponto, toda a rede após o rompimento para</li>
+                    <li>Difícil de localizar onde ocorreu a falha</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        topoDetalhe.innerHTML = html;
+      }
+
+      // Eventos dos botões de topologia
+      btnEstrela.addEventListener('click', function() {
+        clearTopoButtons();
+        this.classList.add('active-topo');
+        renderTopologia('estrela');
+      });
+
+      btnBarramento.addEventListener('click', function() {
+        clearTopoButtons();
+        this.classList.add('active-topo');
+        renderTopologia('barramento');
+      });
+
+      // ---------- INICIALIZAÇÃO ----------
+      // Garante estado inicial: aba cabos ativa, nenhum card selecionado, detalhe padrão.
+      setActiveTab('cabos');
+      clearCardSelection();
+      updateCaboDetalhe('Selecione um meio de transmissão acima para ver os detalhes.');
+      
+      // Topologia: sem seleção ativa, mensagem padrão.
+      clearTopoButtons();
+      topoDetalhe.innerHTML = `<p class="text-gray-400 text-sm">👆 Selecione um layout para ver as características.</p>`;
+
+      // Opcional: pré-selecionar o card "Par Trançado" para demonstração? 
+      // Mantemos neutro conforme pedido: "Ao carregar a página, uma área abaixo dos cards deve exibir uma mensagem: 'Selecione um meio...'"
+      // Então não selecionamos nenhum card por padrão.
+    })();
+  </script>
+</body>
+</html>
